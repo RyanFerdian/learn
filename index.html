@@ -1,28 +1,53 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <title>Dashboard Saya</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    <!-- tampilan jam  -->
-    <div id ="header">
-        <p id ="jam"></p>
-        <p id ="tanggal"></p>
-        <p id ="salam"></p>
+  <!-- Tombol Dark/Light Mode di pojok kanan atas -->
+  <button class="tombol-mode" id="tombol-mode" onclick="gantiMode()">🌙 Dark Mode</button>
+  <div class="wrapper">
+    <!-- JAM & SAPAAN -->
+    <div class="card">
+      <div id="jam">00:00:00</div>
+      <div id="tanggal">—</div>
+      <div id="sapaan">Selamat Pagi</div>
     </div>
-    <!-- tampilan Focus Timer -->
-     <div id="bawah">
-         <div id="timer-selection">
-             <h2>Focus Timer</h2>
-             <p id="tampilan-timer">25:00</p>
-             <button id="btn-start">Start</button>
-             <button id="btn-stop">Stop</button>
-             <button id="btn-reset">Reset</button>
-            </div>
+    <!-- TIMER & TUGAS -->
+    <div class="baris-tengah">
+      <!-- FOCUS TIMER -->
+      <div class="card">
+        <h2>Focus Timer</h2>
+        <div id="tampilan-timer">25:00</div>
+        <div class="tombol-timer">
+          <button class="btn-abu" onclick="mulaiTimer()">Start</button>
+          <button class="btn-abu" onclick="berhentiTimer()">Stop</button>
+          <button class="btn-abu" onclick="resetTimer()">Reset</button>
         </div>
-    <script src="script.js"></script>
+      </div>
+      <!-- TUGAS -->
+      <div class="card">
+        <h2>Tasks</h2>
+        <div class="baris-input">
+          <input type="text" id="input-tugas" placeholder="Tambah tugas baru..." />
+          <button class="btn-ungu" onclick="tambahTugas()">Add</button>
+        </div>
+        <ul class="daftar-tugas" id="daftar-tugas"></ul>
+      </div>
+    </div>
+    <!-- QUICK LINKS -->
+    <div class="card">
+      <h2>Quick Links</h2>
+      <div class="baris-link">
+        <input type="text" id="nama-link" placeholder="Nama link (contoh: YouTube)" />
+        <input type="text" id="url-link" placeholder="URL (contoh: youtube.com)" />
+        <button class="btn-ungu" onclick="tambahLink()">Add Link</button>
+      </div>
+      <div class="daftar-link" id="daftar-link"></div>
+    </div>
+  </div>
+  <script src="script.js"></script>
 </body>
 </html>
